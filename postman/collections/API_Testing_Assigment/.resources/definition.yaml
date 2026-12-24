@@ -1,0 +1,4 @@
+$kind: collection
+description: API testing using Postman and JSONPlaceholder public REST API.
+variables:
+  base_url: https://jsonplaceholder.typicode.com

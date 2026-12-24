@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "API_Testing_Assigment",
+    "description": "API testing using Postman and JSONPlaceholder public REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://jsonplaceholder.typicode.com"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - All Posts",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/posts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response time is below 2000ms', function () { pm.expect(pm.response.responseTime).to.be.below(2000); });",
+              "pm.test('Response is an array', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET - Single Post",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Post ID is 1', function () { pm.expect(pm.response.json().id).to.eql(1); });",
+              "pm.test('Required fields exist', function () { let data = pm.response.json(); pm.expect(data).to.have.property('title'); pm.expect(data).to.have.property('body'); pm.expect(data).to.have.property('userId'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST - Create Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"API Testing Assignment\",\n  \"body\": \"Testing POST request using Postman\",\n  \"userId\": 1\n}"
+        },
+        "url": "{{base_url}}/posts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('Post title is correct', function () { pm.expect(pm.response.json().title).to.eql('API Testing Assignment'); });",
+              "pm.test('Response contains an ID', function () { pm.expect(pm.response.json()).to.have.property('id'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT - Update Post",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Updated API Testing Post\",\n  \"body\": \"Testing PUT request using Postman\",\n  \"userId\": 1\n}"
+        },
+        "url": "{{base_url}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Post title is updated', function () { pm.expect(pm.response.json().title).to.eql('Updated API Testing Post'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE - Delete Post",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/posts/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

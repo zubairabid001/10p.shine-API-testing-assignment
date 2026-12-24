@@ -1,0 +1,93 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "api_testing",
+    "version": "1.0.0",
+    "description": "API testing using Postman and JSONPlaceholder public REST API."
+  },
+  "servers": [
+    {
+      "url": "https://jsonplaceholder.typicode.com"
+    }
+  ],
+  "paths": {
+    "/posts/1": {
+      "get": {
+        "summary": "https://jsonplaceholder.typicode.com/posts/1",
+        "responses": {}
+      },
+      "put": {
+        "summary": "https://jsonplaceholder.typicode.com/posts/1",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "userId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "id": 1,
+                "title": "Updated API Testing Post",
+                "body": "Testing PUT request using Postman",
+                "userId": 1
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "https://jsonplaceholder.typicode.com/posts/1",
+        "responses": {}
+      }
+    },
+    "/posts": {
+      "get": {
+        "summary": "https://jsonplaceholder.typicode.com/posts",
+        "responses": {}
+      },
+      "post": {
+        "summary": "https://jsonplaceholder.typicode.com/posts",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "userId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "title": "API Testing Assignment",
+                "body": "Testing POST request using Postman",
+                "userId": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

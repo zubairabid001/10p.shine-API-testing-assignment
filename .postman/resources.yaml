@@ -1,0 +1,16 @@
+# Use this workspace to collaborate
+workspace:
+  id: 876cd552-0885-45ab-81c1-2060fb9d9739
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/API_Testing_Assigment: 84a73da1-a9e8-48cb-ac31-0a736be57806
+
+localResources:
+  specs:
+    - ../postman/specs/api_testing/api_testing.json
+resourceNameMappings:
+  specs:
+    - ../postman/specs/api_testing/api_testing.json: api_testing

@@ -1,0 +1,36 @@
+$kind: http-request
+name: https://jsonplaceholder.typicode.com/posts/1
+description: ""
+url: https://jsonplaceholder.typicode.com/posts/1
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response time is below 2000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+
+      pm.test("Post ID is 1", function () {
+          pm.expect(pm.response.json().id).to.eql(1);
+      });
+
+      pm.test("Required fields exist", function () {
+          const data = pm.response.json();
+
+          pm.expect(data).to.have.property("userId");
+          pm.expect(data).to.have.property("title");
+          pm.expect(data).to.have.property("body");
+      });
+
+      pm.test("Title and body are not empty", function () {
+          const data = pm.response.json();
+
+          pm.expect(data.title).to.not.be.empty;
+          pm.expect(data.body).to.not.be.empty;
+      });
+    language: text/javascript
+order: 6000

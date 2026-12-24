@@ -1,0 +1,40 @@
+$kind: http-request
+name: https://jsonplaceholder.typicode.com/posts
+description: ""
+url: https://jsonplaceholder.typicode.com/posts
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"API Testing Assignment\",\r
+
+    \  \"body\": \"Testing POST request using Postman\",\r
+
+    \  \"userId\": 1\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response time is below 2000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+
+      pm.test("Response contains an ID", function () {
+          pm.expect(pm.response.json()).to.have.property("id");
+      });
+
+      pm.test("Post title is correct", function () {
+          pm.expect(pm.response.json().title).to.eql("API Testing Assignment");
+      });
+
+      pm.test("User ID is correct", function () {
+          pm.expect(pm.response.json().userId).to.eql(1);
+      });
+    language: text/javascript
+order: 9000
