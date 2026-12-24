@@ -118,8 +118,4 @@ Postman was used to validate API functionality through 25 automated test cases, 
 
 All functional test cases passed, and the JMeter test recorded a 0% error rate.
 
----
 
-**Project:** API Testing – Assignment 4  
-**Program:** 10Pearls Shine Internship  
-**Testing Tools:** Postman & Apache JMeter
