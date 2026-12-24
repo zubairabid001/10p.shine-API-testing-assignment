@@ -1,0 +1,1 @@
+# 10p.shine-API-testing-assignment
